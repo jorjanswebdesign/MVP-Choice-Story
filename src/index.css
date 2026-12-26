@@ -24,3 +24,29 @@ body{background:var(--bg);color:var(--ink);font-family:'Spectral',Georgia,serif}
 .anim-drawer{animation:drawerIn .28s ease both}
 .anim-fade{animation:fadeIn .25s ease both}
 @media (prefers-reduced-motion:reduce){.anim-rise,.anim-drawer,.anim-fade{animation:none}}
+
+/* === MOBILE CSS FIX === */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#root{width:100%;max-width:480px;margin:0 auto;min-height:100dvh;position:relative}
+img,video{max-width:100%;height:auto;display:block;object-fit:cover}
+button,a{min-height:48px;touch-action:manipulation}
+button{width:100%;font-size:16px} /* 16px prevents iOS auto-zoom */
+input,select,textarea{font-size:16px;width:100%}
+[class*="drawer"],[class*="sidebar"],[class*="hamburger-menu"]{width:min(85vw,320px)!important;max-width:85vw!important;height:100dvh!important;overflow-y:auto}
+[class*="grid"],[class*="stories"],[class*="cards"]{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+[class*="choices"]{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;padding:0 14px 14px!important}
+[class*="stats"]{position:sticky!important;bottom:0!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important;padding:12px 12px calc(12px + env(safe-area-inset-bottom))!important;text-align:center}
+[class*="hero"] img,[class*="story"] img,[class*="scene"] img{width:100%!important;aspect-ratio:16/10;object-fit:cover}
+h1{font-size:clamp(24px,7vw,36px)!important;line-height:1.15}
+h2{font-size:clamp(19px,5.5vw,26px)!important}
+p{font-size:16px;line-height:1.6;overflow-wrap:break-word}
+@media (max-width:380px){
+  [class*="grid"],[class*="stories"],[class*="cards"]{grid-template-columns:1fr 1fr!important;gap:8px!important}
+  [class*="stats"]{font-size:11px!important}
+}
+@media (min-width:481px){
+  body{background:#07050d}
+  #root{border-left:1px solid #2a2140;border-right:1px solid #2a2140}
+}
