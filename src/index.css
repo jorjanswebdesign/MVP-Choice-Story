@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#07050d;
+  --surface:#171126;
+  --surface2:#201736;
+  --ink:#f5efe0;
+  --muted:#b8aec9;
+  --gold:#c9a227;
+  --gold-bright:#e8c85a;
+  --line:rgba(201,162,39,.35);
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:'Spectral',Georgia,serif}
+.font-display{font-family:'Cinzel',Georgia,serif}
+::selection{background:var(--gold);color:#171126}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes drawerIn{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.anim-rise{animation:rise .5s ease both}
+.anim-drawer{animation:drawerIn .28s ease both}
+.anim-fade{animation:fadeIn .25s ease both}
+@media (prefers-reduced-motion:reduce){.anim-rise,.anim-drawer,.anim-fade{animation:none}}
